@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#006b45">
+  <title>Entrar | Embasa</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Embasa — página inicial">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" focusable="false">
+          <path d="M20 3C15 11 8 18 8 25a12 12 0 0 0 24 0C32 18 25 11 20 3Z" fill="currentColor"/>
+          <path d="M14 26c0 3 2 5 5 6" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+      </span>
+      <span class="brand-name">embasa</span>
+      <span class="brand-caption">Empresa Baiana de Águas e Saneamento</span>
+    </a>
+  </header>
+
+  <main class="main-content">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="card-heading">
+        <span class="eyebrow">Acesso seguro</span>
+        <h1 id="login-title">Boas-vindas</h1>
+        <p>Entre com seus dados para continuar.</p>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="username">Usuário</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            placeholder="Digite seu usuário"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">Senha</label>
+          <div class="password-input">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+            >
+            <button class="password-toggle" id="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember-option" for="remember-me">
+            <input id="remember-me" name="remember-me" type="checkbox">
+            <span class="custom-checkbox" aria-hidden="true"></span>
+            <span>Mantenha-me conectado</span>
+          </label>
+          <a class="text-link" href="#recuperacao" data-help="recovery">Esqueceu a senha?</a>
+        </div>
+
+        <button class="submit-button" type="submit">Entrar</button>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="access-request">
+        <span>Não tem acesso?</span>
+        <a class="text-link" href="#solicitacao" data-help="access">Solicitação de acesso</a>
+      </div>
+    </section>
+
+    <p class="security-note">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M10 2 3.5 5v4.4c0 4.1 2.8 7.1 6.5 8.6 3.7-1.5 6.5-4.5 6.5-8.6V5L10 2Z"/>
+        <path d="m7.5 10 1.7 1.7 3.5-3.6"/>
+      </svg>
+      Seus dados são protegidos. Nunca compartilhe sua senha.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <span>Embasa · Empresa Baiana de Águas e Saneamento</span>
+    <span>Conectando pessoas à água e ao saneamento.</span>
+  </footer>
+</body>
+</html>
