@@ -24,9 +24,7 @@ document.querySelectorAll("[data-help]").forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
     formMessage.textContent =
-      link.dataset.help === "recovery"
-        ? "Para redefinir sua senha, entre em contato com o suporte de TI da Embasa."
-        : "Para solicitar acesso, entre em contato com o responsável pelo sistema na sua unidade.";
+      "Para solicitar acesso, entre em contato com o responsável pelo sistema na sua unidade.";
     formMessage.classList.add("is-visible");
   });
 });
