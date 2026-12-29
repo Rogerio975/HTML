@@ -18,24 +18,24 @@
   <!-- CSS Personalizado -->
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100"> <!-- Corpo da página com flexbox para ocupar toda a altura da viewport -->
 
   <!-- Cabeçalho / Navbar -->
-  <header class="navbar navbar-expand-lg border-bottom sticky-top kanban-header">
-    <div class="container-fluid px-3 px-md-4 py-2">
+  <header class="navbar navbar-expand-lg border-bottom sticky-top kanban-header"> <!-- Navbar expandível para telas grandes -->
+    <div class="container-fluid px-3 px-md-4 py-2"> <!-- Container fluido para responsividade -->
       <!-- Logo / Título -->
-      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
-        <span class="brand-icon rounded-3 d-inline-flex align-items-center justify-content-center">
-          <i class="bi bi-kanban-fill text-white"></i>
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#"> <!-- Link para a página inicial -->
+        <span class="brand-icon rounded-3 d-inline-flex align-items-center justify-content-center"> <!-- Ícone do Kanban -->
+          <i class="bi bi-kanban-fill text-white"></i> <!-- Ícone do Kanban usando Bootstrap Icons -->
         </span>
         <span>Quadro Kanban</span>
       </a>
 
       <!-- Controles -->
-      <div class="d-flex flex-wrap align-items-center gap-2 ms-auto header-controls">
+      <div class="d-flex flex-wrap align-items-center gap-2 ms-auto header-controls"> <!-- Controles alinhados à direita -->
         <!-- Busca -->
-        <div class="input-group input-group-sm search-box">
-          <span class="input-group-text bg-transparent border-end-0">
+        <div class="input-group input-group-sm search-box"> <!-- Caixa de busca para tarefas e tags -->
+          <span class="input-group-text bg-transparent border-end-0"> <!-- Ícone de busca -->
             <i class="bi bi-search"></i>
           </span>
           <input
