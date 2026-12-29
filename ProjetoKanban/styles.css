@@ -1,0 +1,150 @@
+:root {
+  --prussian-blue: #003153;
+  --prussian-blue-hover: #004677;
+  --board-bg-light: #f0f4f8;
+  --column-bg-light: #e4ebf2;
+  --board-bg-dark: #0f172a;
+  --column-bg-dark: #1e293b;
+}
+
+/* Fundo geral por tema */
+[data-bs-theme="light"] body {
+  background-color: var(--board-bg-light);
+}
+
+[data-bs-theme="dark"] body {
+  background-color: var(--board-bg-dark);
+}
+
+/* Cabeçalho */
+.kanban-header {
+  background-color: var(--bs-body-bg);
+  backdrop-filter: blur(8px);
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  background-color: var(--prussian-blue);
+}
+
+.btn-prussian {
+  background-color: var(--prussian-blue);
+  border-color: var(--prussian-blue);
+  color: #fff;
+}
+
+.btn-prussian:hover,
+.btn-prussian:focus {
+  background-color: var(--prussian-blue-hover);
+  border-color: var(--prussian-blue-hover);
+  color: #fff;
+}
+
+.search-box {
+  width: 220px;
+}
+
+.priority-select {
+  width: 155px;
+}
+
+/* Colunas Kanban */
+.kanban-board-row {
+  min-height: calc(100vh - 120px);
+}
+
+[data-bs-theme="light"] .kanban-column {
+  background-color: var(--column-bg-light);
+}
+
+[data-bs-theme="dark"] .kanban-column {
+  background-color: var(--column-bg-dark);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.kanban-list {
+  min-height: 220px;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, outline 0.2s ease;
+}
+
+/* Destaque ao arrastar sobre a coluna */
+.kanban-list.drag-over {
+  background-color: rgba(0, 49, 83, 0.12);
+  outline: 2px dashed var(--prussian-blue);
+  outline-offset: -4px;
+}
+
+[data-bs-theme="dark"] .kanban-list.drag-over {
+  background-color: rgba(56, 189, 248, 0.12);
+  outline-color: #38bdf8;
+}
+
+/* Cartões de Tarefa */
+.kanban-card {
+  cursor: grab;
+  border-left: 4px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.kanban-card:active {
+  cursor: grabbing;
+}
+
+.kanban-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.35rem 0.75rem rgba(0, 0, 0, 0.12) !important;
+}
+
+.kanban-card.dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+}
+
+/* Borda lateral por prioridade */
+.kanban-card.priority-alta {
+  border-left-color: #dc3545;
+}
+
+.kanban-card.priority-media {
+  border-left-color: #ffc107;
+}
+
+.kanban-card.priority-baixa {
+  border-left-color: #198754;
+}
+
+.task-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+.empty-state {
+  font-size: 0.85rem;
+  border: 1px dashed var(--bs-border-color);
+  border-radius: 0.5rem;
+}
+
+/* Responsividade */
+@media (max-width: 991.98px) {
+  .search-box {
+    width: 170px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .search-box,
+  .priority-select {
+    width: 100%;
+  }
+}

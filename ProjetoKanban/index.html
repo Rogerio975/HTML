@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quadro Kanban Pro</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  <!-- CSS Personalizado -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Cabeçalho / Navbar -->
+  <header class="navbar navbar-expand-lg border-bottom sticky-top kanban-header">
+    <div class="container-fluid px-3 px-md-4 py-2">
+      <!-- Logo / Título -->
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+        <span class="brand-icon rounded-3 d-inline-flex align-items-center justify-content-center">
+          <i class="bi bi-kanban-fill text-white"></i>
+        </span>
+        <span>Quadro Kanban</span>
+      </a>
+
+      <!-- Controles -->
+      <div class="d-flex flex-wrap align-items-center gap-2 ms-auto">
+        <!-- Busca -->
+        <div class="input-group input-group-sm search-box">
+          <span class="input-group-text bg-transparent border-end-0">
+            <i class="bi bi-search"></i>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            class="form-control border-start-0"
+            placeholder="Buscar tarefa ou tag..."
+            aria-label="Buscar tarefa ou tag"
+          />
+        </div>
+
+        <!-- Filtro de Prioridade -->
+        <select id="priorityFilter" class="form-select form-select-sm priority-select" aria-label="Filtrar por prioridade">
+          <option value="all">Todas prioridades</option>
+          <option value="alta">Alta</option>
+          <option value="media">Média</option>
+          <option value="baixa">Baixa</option>
+        </select>
+
+        <!-- Alternar Tema (Claro / Escuro) -->
+        <button
+          id="themeToggle"
+          class="btn btn-sm btn-outline-secondary"
+          type="button"
+          title="Alternar tema claro/escuro"
+        >
+          <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+        </button>
+
+        <!-- Botão Nova Tarefa -->
+        <button
+          id="newTaskBtn"
+          class="btn btn-sm btn-prussian d-flex align-items-center gap-1"
+          type="button"
+        >
+          <i class="bi bi-plus-lg"></i>
+          <span>Nova Tarefa</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Área Principal do Quadro Kanban -->
+  <main class="container-fluid px-3 px-md-4 py-4 flex-grow-1">
+    <div class="row g-3 flex-nowrap kanban-board-row overflow-auto pb-3">
+      
+      <!-- Coluna: A Fazer -->
+      <div class="col-11 col-sm-6 col-lg-3 kanban-col-wrapper">
+        <section class="card kanban-column h-100 border-0 shadow-sm" data-status="todo">
+          <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center py-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="status-dot bg-secondary"></span>
+              <h2 class="h6 mb-0 fw-bold">A Fazer</h2>
+              <span class="badge rounded-pill text-bg-secondary count-badge" id="count-todo">0</span>
+            </div>
+            <button class="btn btn-sm btn-link text-decoration-none p-0 add-in-col" data-status="todo" title="Adicionar em A Fazer">
+              <i class="bi bi-plus-circle fs-5"></i>
+            </button>
+          </div>
+          <div class="card-body kanban-list p-2 pt-0" id="col-todo" data-status="todo"></div>
+        </section>
+      </div>
+
+      <!-- Coluna: Em Progresso -->
+      <div class="col-11 col-sm-6 col-lg-3 kanban-col-wrapper">
+        <section class="card kanban-column h-100 border-0 shadow-sm" data-status="inprogress">
+          <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center py-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="status-dot bg-primary"></span>
+              <h2 class="h6 mb-0 fw-bold">Em Progresso</h2>
+              <span class="badge rounded-pill text-bg-primary count-badge" id="count-inprogress">0</span>
+            </div>
+            <button class="btn btn-sm btn-link text-decoration-none p-0 add-in-col" data-status="inprogress" title="Adicionar em Em Progresso">
+              <i class="bi bi-plus-circle fs-5"></i>
+            </button>
+          </div>
+          <div class="card-body kanban-list p-2 pt-0" id="col-inprogress" data-status="inprogress"></div>
+        </section>
+      </div>
+
+      <!-- Coluna: Revisão -->
+      <div class="col-11 col-sm-6 col-lg-3 kanban-col-wrapper">
+        <section class="card kanban-column h-100 border-0 shadow-sm" data-status="review">
+          <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center py-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="status-dot bg-warning"></span>
+              <h2 class="h6 mb-0 fw-bold">Revisão</h2>
+              <span class="badge rounded-pill text-bg-warning count-badge" id="count-review">0</span>
+            </div>
+            <button class="btn btn-sm btn-link text-decoration-none p-0 add-in-col" data-status="review" title="Adicionar em Revisão">
+              <i class="bi bi-plus-circle fs-5"></i>
+            </button>
+          </div>
+          <div class="card-body kanban-list p-2 pt-0" id="col-review" data-status="review"></div>
+        </section>
+      </div>
+
+      <!-- Coluna: Concluído -->
+      <div class="col-11 col-sm-6 col-lg-3 kanban-col-wrapper">
+        <section class="card kanban-column h-100 border-0 shadow-sm" data-status="done">
+          <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center py-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="status-dot bg-success"></span>
+              <h2 class="h6 mb-0 fw-bold">Concluído</h2>
+              <span class="badge rounded-pill text-bg-success count-badge" id="count-done">0</span>
+            </div>
+            <button class="btn btn-sm btn-link text-decoration-none p-0 add-in-col" data-status="done" title="Adicionar em Concluído">
+              <i class="bi bi-plus-circle fs-5"></i>
+            </button>
+          </div>
+          <div class="card-body kanban-list p-2 pt-0" id="col-done" data-status="done"></div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal de Criação / Edição de Tarefa -->
+  <div class="modal fade" id="taskModal" tabindex="-1" aria-labelledby="taskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <form id="taskForm" class="needs-validation" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold" id="taskModalLabel">Nova Tarefa</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="taskId" />
+
+            <!-- Título -->
+            <div class="mb-3">
+              <label for="taskTitle" class="form-label fw-semibold">Título <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="taskTitle" placeholder="Ex: Atualizar documentação" required />
+              <div class="invalid-feedback">Por favor, informe o título da tarefa.</div>
+            </div>
+
+            <!-- Descrição -->
+            <div class="mb-3">
+              <label for="taskDesc" class="form-label fw-semibold">Descrição</label>
+              <textarea class="form-control" id="taskDesc" rows="3" placeholder="Detalhes adicionais da tarefa..."></textarea>
+            </div>
+
+            <div class="row g-3">
+              <!-- Coluna / Status -->
+              <div class="col-md-6">
+                <label for="taskStatus" class="form-label fw-semibold">Coluna</label>
+                <select class="form-select" id="taskStatus">
+                  <option value="todo">A Fazer</option>
+                  <option value="inprogress">Em Progresso</option>
+                  <option value="review">Revisão</option>
+                  <option value="done">Concluído</option>
+                </select>
+              </div>
+
+              <!-- Prioridade -->
+              <div class="col-md-6">
+                <label for="taskPriority" class="form-label fw-semibold">Prioridade</label>
+                <select class="form-select" id="taskPriority">
+                  <option value="baixa">Baixa</option>
+                  <option value="media" selected>Média</option>
+                  <option value="alta">Alta</option>
+                </select>
+              </div>
+
+              <!-- Tag / Categoria -->
+              <div class="col-md-6">
+                <label for="taskTag" class="form-label fw-semibold">Tag / Categoria</label>
+                <input type="text" class="form-control" id="taskTag" placeholder="Ex: Frontend, Suporte..." />
+              </div>
+
+              <!-- Data de Entrega -->
+              <div class="col-md-6">
+                <label for="taskDueDate" class="form-label fw-semibold">Data de Entrega</label>
+                <input type="date" class="form-control" id="taskDueDate" />
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer justify-content-between">
+            <button type="button" class="btn btn-outline-danger d-none" id="deleteTaskBtn">
+              <i class="bi bi-trash"></i> Excluir
+            </button>
+            <div class="ms-auto d-flex gap-2">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-prussian">Salvar Tarefa</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage">Ação realizada!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle (inclui Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JavaScript Personalizado -->
+  <script src="script.js"></script>
+</body>
+</html>
