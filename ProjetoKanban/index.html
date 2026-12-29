@@ -18,25 +18,25 @@
   <!-- CSS Personalizado -->
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="d-flex flex-column min-vh-100"> /* Adiciona classes para layout flexível e altura mínima da viewport */
+<body class="d-flex flex-column min-vh-100">
 
   <!-- Cabeçalho / Navbar -->
-  <header class="navbar navbar-expand-lg border-bottom sticky-top kanban-header"> /* Adiciona classes para navbar, borda inferior e fixação no topo */
-    <div class="container-fluid px-3 px-md-4 py-2"> /* Adiciona classes para container fluido e espaçamento interno */
+  <header class="navbar navbar-expand-lg border-bottom sticky-top kanban-header">
+    <div class="container-fluid px-3 px-md-4 py-2">
       <!-- Logo / Título -->
-      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#"> / * Adiciona classes para marca da navbar, alinhamento flexível e espaçamento entre elementos */
-        <span class="brand-icon rounded-3 d-inline-flex align-items-center justify-content-center"> /* Adiciona classes para ícone da marca, borda arredondada e alinhamento flexível */
-          <i class="bi bi-kanban-fill text-white"></i> /* Ícone do Kanban usando Bootstrap Icons */
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+        <span class="brand-icon rounded-3 d-inline-flex align-items-center justify-content-center">
+          <i class="bi bi-kanban-fill text-white"></i>
         </span>
         <span>Quadro Kanban</span>
       </a>
 
       <!-- Controles -->
-      <div class="d-flex flex-wrap align-items-center gap-2 ms-auto header-controls"> /* Adiciona classes para layout flexível, alinhamento e espaçamento entre controles */
+      <div class="d-flex flex-wrap align-items-center gap-2 ms-auto header-controls">
         <!-- Busca -->
-        <div class="input-group input-group-sm search-box"> /* Adiciona classes para grupo de entrada, tamanho pequeno e caixa de busca */
-          <span class="input-group-text bg-transparent border-end-0"> /* Adiciona classes para texto do grupo de entrada, fundo transparente e sem borda à direita */
-            <i class="bi bi-search"></i> /* Ícone de busca usando Bootstrap Icons */
+        <div class="input-group input-group-sm search-box">
+          <span class="input-group-text bg-transparent border-end-0">
+            <i class="bi bi-search"></i>
           </span>
           <input
             type="text"
@@ -79,12 +79,12 @@
   </header>
 
   <!-- Área Principal do Quadro Kanban -->
-  <main class="container-fluid px-3 px-md-4 py-4 flex-grow-1"> /* Adiciona classes para container fluido, espaçamento interno e crescimento flexível */
-    <div class="row g-3 kanban-board-row pb-3"> /* Adiciona classes para linha, espaçamento entre colunas e padding inferior */
+  <main class="container-fluid px-3 px-md-4 py-4 flex-grow-1">
+    <div class="row g-3 kanban-board-row pb-3">
       
       <!-- Coluna: A Fazer -->
-      <div class="col-12 col-md-6 col-xl-3 kanban-col-wrapper"> /* Adiciona classes para coluna, responsividade e wrapper da coluna Kanban */
-        <section class="card kanban-column h-100 border-0 shadow-sm" data-status="todo"> /* Adiciona classes para cartão, coluna Kanban, altura total, sem borda e sombra leve */
+      <div class="col-12 col-md-6 col-xl-3 kanban-col-wrapper">
+        <section class="card kanban-column h-100 border-0 shadow-sm" data-status="todo">
           <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center py-3">
             <div class="d-flex align-items-center gap-2">
               <span class="status-dot bg-secondary"></span>
